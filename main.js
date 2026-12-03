@@ -212,7 +212,7 @@ function updateGrow() {
   if (!typeHero || !grow || !pill || BOARD) return;
   const stick = $(".t-hero__stick", typeHero);
   const t = ease(clamp(progress(typeHero) / 0.7));
-  if (t <= 0.001) { grow.classList.remove("on"); pill.classList.remove("is-hidden"); return; }
+  if (t <= 0.001) { grow.classList.remove("on"); pill.classList.remove("is-hidden"); grow.style.setProperty("--grey", 1); return; }
   const cur = $("img.on", pill);                             // show whichever photo the pill shows, at full size
   const img = $("img", grow), src = cur && cur.dataset.full;
   if (src && !grow.hasAttribute("data-fixed") && !img.src.endsWith(src)) img.src = src;   // data-fixed keeps the founder photo
@@ -223,6 +223,7 @@ function updateGrow() {
   grow.style.height = lerp(s.height, box.height, t) + "px";
   grow.style.borderRadius = lerp(16, 0, t) + "px";
   grow.style.setProperty("--veil", t);
+  grow.style.setProperty("--grey", (1 - clamp(t / 0.6)).toFixed(3));   // black and white -> full colour over the first 60% of the grow
   grow.style.setProperty("--over", clamp((t - 0.75) / 0.25));
   grow.classList.add("on"); pill.classList.add("is-hidden");
 }

@@ -126,8 +126,29 @@ const fcards = $("[data-fcards]");
 function updateCards() {
   if (!fcards || !inView(fcards)) return;
   const p = progress(fcards), small = innerWidth < 700;
-  $$(".fc", fcards).forEach(c => {
-    const x = +c.dataset.x * (small ? 0.52 : 1), y = +c.dataset.y * (small ? 0.8 : 1), z0 = +c.dataset.z;   // phones: keep cards inside the screen
+  // phones: lay the cards out in a 2 x 2 grid above and below the centre card, measured in pixels from
+  // the real card sizes, and shrink them on short screens so the four rows always fit
+  let cw = 0, chh = 0, half = 0, s = 1, g = 10;
+  if (small) {
+    const one = $(".fc", fcards), centre = $(".fc-center", fcards);
+    cw = one.offsetWidth; chh = one.offsetHeight; half = centre.offsetHeight / 2;
+    s = Math.min(1, (innerHeight / 2 - half - 3 * g - 8) / (2 * chh));
+  }
+  $$(".fc", fcards).forEach((c, i) => {
+    if (small) {
+      // no 3D flight on phones (depth pulls every card into the centre): each card pops into its own
+      // spot, one after another, and stays sharp
+      const t = ease(clamp((p - 0.06 - i * 0.07) / 0.22));
+      const side = Math.sign(+c.dataset.mx), up = Math.sign(+c.dataset.my), outer = Math.abs(+c.dataset.my) > 35;
+      const px = side * (cw * s / 2 + g / 2);
+      const py = up * (half + g + chh * s / 2 + (outer ? chh * s + g : 0)) + (1 - t) * 40;
+      c.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px) scale(${s * lerp(0.55, 1, t)}) rotate(${(1 - t) * (i % 2 ? 8 : -8)}deg)`;
+      c.style.filter = t < 1 ? `blur(${((1 - t) * 6).toFixed(1)}px)` : "none";
+      c.style.opacity = t;
+      c.style.zIndex = 6;
+      return;
+    }
+    const x = +c.dataset.x, y = +c.dataset.y, z0 = +c.dataset.z;
     const z = z0 + p * 1500;
     const blur = clamp(Math.abs(z - 120) / 110, 0, 14);
     const op = z > 650 ? clamp(1 - (z - 650) / 250) : 1;

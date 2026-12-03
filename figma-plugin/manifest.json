@@ -1,0 +1,13 @@
+{
+  "name": "TAK School - Build Home Page",
+  "id": "tak-school-home-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:5510"],
+    "reasoning": "Loads the site's own photos and logos from the local preview server."
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TAK School — Brand</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/styles.css"><link rel="stylesheet" href="board.css">
+<style>
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:34px;flex:1}
+h2{font-size:15px;font-weight:600;margin-bottom:16px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw div{border-radius:14px;height:112px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;font-weight:500;line-height:1.3}
+.sw2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.sw2 div{border-radius:14px;height:70px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;font-weight:500;line-height:1.3;border:1px solid #e6e6e6}
+.type p{margin:0}
+.t1{font-size:84px;font-weight:500;letter-spacing:-.05em;line-height:.95}
+.t2{font-size:40px;font-weight:500;letter-spacing:-.035em;margin-top:14px}
+.t3{font-size:17px;color:#333;margin-top:12px;max-width:520px}
+.spec{font-size:12.5px;color:#6b6b6b;margin-top:6px}
+.logos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:30px}
+.logos div{border-radius:14px;height:112px;display:grid;place-items:center;background:#f4f4f4}
+.logos div.dk{background:#000}
+.logos img{max-width:70%;max-height:60%}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.btns .dkbox{background:#000;border-radius:14px;padding:12px;display:flex;gap:10px;color:#fff}
+.squares{display:flex;gap:8px;margin-top:28px}
+.squares i{width:22px;height:22px;border-radius:6px;background:var(--c)}
+</style></head>
+<body>
+<div class="sheet">
+  <p class="tag">01 · Brand foundations</p>
+  <p class="title" style="margin-top:12px">Colour, type and logo.</p>
+  <div class="grid">
+    <div>
+      <h2>Brand colours</h2>
+      <div class="sw">
+        <div style="background:#8FD91F">Lime<br>#8FD91F</div>
+        <div style="background:#F3AF22">Amber<br>#F3AF22</div>
+        <div style="background:#8F42C0;color:#fff">Purple<br>#8F42C0</div>
+        <div style="background:#1F61AE;color:#fff">Blue<br>#1F61AE</div>
+        <div style="background:#F25037;color:#fff">Red<br>#F25037</div>
+        <div style="background:#D61B7B;color:#fff">Magenta<br>#D61B7B</div>
+      </div>
+      <div class="sw2">
+        <div style="background:#000;color:#fff;border:0">Ink<br>#000000</div>
+        <div style="background:#242424;color:#fff;border:0">Charcoal<br>#242424</div>
+        <div style="background:#ECECEC">Mist<br>#ECECEC</div>
+        <div style="background:#fff">Paper<br>#FFFFFF</div>
+      </div>
+      <h2 style="margin-top:30px">Programme colours</h2>
+      <p class="spec" style="font-size:14px;color:#333">IT Internships = Blue · Digital Marketing = Red · Creative Design = Purple. The six-colour stripe closes every hero and footer.</p>
+      <div class="stripes" style="margin-top:14px;border-radius:4px;overflow:hidden"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="logos">
+        <div><img src="../site/assets/logo-black.png" alt=""></div>
+        <div class="dk"><img src="../site/assets/logo-white.png" alt=""></div>
+        <div class="dk"><img src="../site/assets/stacked-white.png" alt="" style="max-height:72%"></div>
+      </div>
+    </div>
+    <div class="type">
+      <h2>Typography · Inter Tight</h2>
+      <p class="t1">Learn. Create.</p>
+      <p class="spec">Display · Medium 500 · 64–152px · tracking −4.5% to −5.5%</p>
+      <p class="t2">Pick your path. Build real skills.</p>
+      <p class="spec">Heading · Medium 500 · 34–64px · tracking −3.5%</p>
+      <p class="t3">Three professional internship programs, each focused on the skills companies look for today.</p>
+      <p class="spec">Body · Regular 400 · 16–20px · line height 1.55</p>
+      <h2 style="margin-top:30px">Buttons &amp; markers</h2>
+      <div class="btns">
+        <span class="btn btn--fill">Apply for an internship <span class="arr">→</span></span>
+        <span class="btn">See internship programs <span class="arr">→</span></span>
+        <span class="dkbox"><span class="btn" style="color:#fff">Apply <span class="arr">→</span></span></span>
+      </div>
+      <div class="squares"><i style="--c:var(--lime)"></i><i style="--c:var(--amber)"></i><i style="--c:var(--purple)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--red)"></i><i style="--c:var(--magenta)"></i></div>
+      <p class="spec">Rounded colour squares follow key headlines, like a full stop in colour.</p>
+    </div>
+  </div>
+</div>
+</body></html>

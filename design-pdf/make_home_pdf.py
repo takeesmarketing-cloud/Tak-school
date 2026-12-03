@@ -15,7 +15,7 @@ OUT = HERE / "TAK-School-Home-Page.pdf"
 SCALE = 0.5
 BG = (244, 244, 244)
 COLS = [(143, 217, 31), (243, 175, 34), (143, 66, 192), (31, 97, 174), (242, 80, 55), (214, 27, 123)]
-TASA = pathlib.Path(__file__).parents[1] / "site" / "assets" / "fonts" / "TASAOrbiter-VF.ttf"
+TASA = pathlib.Path(__file__).parents[1] / "assets" / "fonts" / "TASAOrbiter-VF.ttf"
 
 def font(size, bold=False):
     try:

@@ -1,0 +1,8 @@
+# Hostinger (Apache/LiteSpeed): the site's pages and assets sit at the project root
+DirectoryIndex index.html
+
+# keep the build and design files out of public view
+<FilesMatch "\.(py|md)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(src|design-pdf|figma-plugin|\.git)(/|$)

@@ -684,7 +684,7 @@ ul,ol{list-style:none}
 /* =========================================================
    Floating WhatsApp pill (iOS-style app icon)
    ========================================================= */
-.wa{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;
+.wa{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;border-radius:20px;   /* 20 = icon radius 12 + padding 8, so the corners run parallel */
   background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #2a2a2a;color:#fff;
   box-shadow:0 14px 40px -12px rgba(0,0,0,.8);transition:padding .45s var(--ease),gap .45s var(--ease),transform .3s var(--ease)}
 .wa:hover{transform:translateY(-2px)}
@@ -695,13 +695,13 @@ ul,ol{list-style:none}
 .wa__text b{font-size:14px;font-weight:700}
 .wa__text small{font-size:12px;color:#9a9a9a}
 /* closed by default: just the icon. Opens on hover (mouse), keyboard focus, or a first tap (.is-open, set by main.js) */
-.wa:not(.is-open):not(:focus-visible){padding:6px;gap:0}
+.wa:not(.is-open):not(:focus-visible){padding:8px;gap:0}
 .wa:not(.is-open):not(:focus-visible) .wa__text{max-width:0;opacity:0}
 @media (hover:hover){
-  .wa:not(.is-open):hover{padding:6px 18px 6px 6px;gap:12px}
+  .wa:not(.is-open):hover{padding:8px 22px 8px 8px;gap:14px}
   .wa:not(.is-open):hover .wa__text{max-width:220px;opacity:1}
 }
-@media (max-width:700px){.wa{right:14px;bottom:14px}.wa__icon{width:42px;height:42px}}
+@media (max-width:700px){.wa{right:14px;bottom:14px;border-radius:19px;padding:7px 18px 7px 7px}.wa:not(.is-open):not(:focus-visible){padding:7px}.wa__icon{width:42px;height:42px}}
 
 /* =========================================================
    Footer — "Ready to Build Your Future?" over a drifting brand glow,

@@ -357,3 +357,42 @@ if (BOARD) {
     });
   }, { passive: true });
 })();
+
+/* ---------- clean address bar: /contact#apply or /contact?program=Creative shows as /contact ----------
+   Links still carry the section and program across pages; once the page has used them they are dropped
+   from the address bar. Links to a section on the same page scroll there without touching the address. */
+(() => {
+  if (BOARD) return;
+  const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const go = (id, behavior) => { const el = id && document.getElementById(decodeURIComponent(id)); if (el) el.scrollIntoView({ behavior, block: "start" }); return !!el; };
+  const tidy = () => { if (location.hash || location.search) history.replaceState(history.state, "", location.pathname); };
+
+  const id = location.hash.slice(1);
+  tidy();
+  if (id && go(id, "auto")) {
+    // images and fonts can still resize the page after the jump: keep the section in place
+    // for a few seconds, unless the visitor starts scrolling themselves
+    let hold = true;
+    const stop = () => { hold = false; ro.disconnect(); };
+    const ro = new ResizeObserver(() => { if (hold) go(id, "auto"); });
+    ro.observe(document.body);
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, stop, { once: true, passive: true }));
+    addEventListener("load", () => { if (hold) go(id, "auto"); setTimeout(stop, 1500); }, { once: true });
+    setTimeout(stop, 6000);
+  }
+
+  addEventListener("hashchange", () => { go(location.hash.slice(1), smooth); tidy(); });   // a #section typed or followed on the same page
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href*='#']");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank") return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+    if (go(url.hash.slice(1), smooth)) {
+      e.preventDefault(); tidy();
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));        // keep keyboard focus with the jump (skip link)
+      if (!el.matches("a,button,input,select,textarea,[tabindex]")) el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+    }
+  });
+})();

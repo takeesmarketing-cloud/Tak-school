@@ -1,6 +1,25 @@
 # Hostinger (Apache/LiteSpeed): the site's pages and assets sit at the project root
 DirectoryIndex index.html
 
+# ---- clean URLs: /about serves about.html ----
+RewriteEngine On
+
+# old links: /index.html -> /   and   /about.html -> /about  (permanent redirect)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?#] [NC]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?#] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# /about/ -> /about
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# serve /about from about.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
 # keep the build and design files out of public view
 <FilesMatch "\.(py|md)$">
   Require all denied

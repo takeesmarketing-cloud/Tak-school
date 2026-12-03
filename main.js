@@ -24,8 +24,9 @@ const inView = el => { if (BOARD) return true; const r = el.getBoundingClientRec
 /* ---------- basics ---------- */
 $$("[data-year]").forEach(e => (e.textContent = new Date().getFullYear()));
 (() => {
-  const here = location.pathname.split("/").pop() || "index.html";
-  $$(".nav__links a").forEach(a => { if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); });
+  const clean = p => "/" + p.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^index$/, "");   // "/about.html", "/about/" -> "/about"
+  const here = clean(location.pathname);
+  $$(".nav__links a").forEach(a => { if (clean(a.getAttribute("href")) === here) a.setAttribute("aria-current", "page"); });
 })();
 const loaded = () => setTimeout(() => document.body.classList.add("is-loaded"), 30);
 document.fonts && document.fonts.ready ? document.fonts.ready.then(loaded) : addEventListener("load", loaded);
@@ -96,7 +97,7 @@ addEventListener("keydown", e => {
     const v = f.elements.email.value.trim(), msg = $(".ft__form-msg", f);
     if (!/^\S+@\S+\.\S+$/.test(v)) { msg.textContent = "Enter an email we can reply to."; f.elements.email.focus(); return; }
     try { sessionStorage.setItem("tak-email", v); } catch (_) {}
-    location.href = "contact.html#apply";
+    location.href = "/contact#apply";
   });
 })();
 

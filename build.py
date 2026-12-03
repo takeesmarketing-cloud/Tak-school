@@ -16,7 +16,7 @@ for page in sorted(root.glob("*.html")):
     for name, body in parts.items():
         html = re.sub(rf"<!--@{name}-->.*?<!--/@{name}-->",
                       lambda m: f"<!--@{name}-->\n{body}\n<!--/@{name}-->", html, flags=re.S)
-    html = re.sub(r'href="styles\.css(\?v=\d+)?"', f'href="styles.css?v={VERSION}"', html)
-    html = re.sub(r'src="main\.js(\?v=\d+)?"', f'src="main.js?v={VERSION}"', html)
+    html = re.sub(r'href="/?styles\.css(\?v=\d+)?"', f'href="/styles.css?v={VERSION}"', html)
+    html = re.sub(r'src="/?main\.js(\?v=\d+)?"', f'src="/main.js?v={VERSION}"', html)
     page.write_text(html, encoding="utf-8")
     print("built", page.name)

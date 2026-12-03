@@ -1,17 +1,9 @@
-# local tooling and browser profile used for screenshots
+# local tooling only: a Chrome profile used for screenshots and the app's local settings
 .taste-skill/
 .claude/
-
-# original full-size photos (web versions live in site/assets/img)
-tak school images/
-
-# generated design PDF and its captures (rebuild with design-pdf/make_home_pdf.py)
-design-pdf/*.pdf
-design-pdf/home/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 desktop.ini
 __pycache__/
-design-pdf/shots/

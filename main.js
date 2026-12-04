@@ -299,8 +299,10 @@ $$("form[data-mail]").forEach(form => {
   if (want && form.elements.program) form.elements.program.value = want;
   // prefill the email typed into the footer's quick-apply box
   try { const saved = sessionStorage.getItem("tak-email"); if (saved && form.elements.email && !form.elements.email.value) { form.elements.email.value = saved; sessionStorage.removeItem("tak-email"); } } catch (_) {}
-  form.addEventListener("submit", e => {
+  if (form.elements.started) form.elements.started.value = Date.now();   // spam check in send.php
+  form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (form.classList.contains("is-sending")) return;
     let ok = true;
     $$("[required], input[type=url], input[type=email]", form).forEach(el => {
       let msg = "";
@@ -310,10 +312,33 @@ $$("form[data-mail]").forEach(form => {
       say(el, msg); if (msg) ok = false;
     });
     if (!ok) { $(".field.err input, .field.err select, .field.err textarea", form).focus(); return; }
-    const lines = $$("input, select, textarea", form).filter(el => el.name).map(el => `${el.closest(".field").querySelector("label").textContent.replace(/\(optional\)/, "").trim()}: ${el.value || "-"}`);
+    const show = (msg, cls) => { note.textContent = msg; note.classList.remove("is-ok", "is-err"); if (cls) note.classList.add(cls); };
+
+    // 1) send straight to Gmail through send.php on the host
+    form.classList.add("is-sending");
+    show("Sending your application…");
+    try {
+      const data = new FormData(form);
+      data.set("subject", form.dataset.mail || "Message");
+      const res = await fetch("/send.php", { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const out = await res.json().catch(() => null);
+      if (out && out.ok) {
+        form.reset();
+        if (form.elements.started) form.elements.started.value = Date.now();
+        show(out.message || "Thanks, we got your application.", "is-ok");
+        form.classList.remove("is-sending");
+        return;
+      }
+      if (out && res.status !== 500) { show(out.message, "is-err"); form.classList.remove("is-sending"); return; }   // e.g. please wait, check your email
+    } catch (_) { /* no PHP here (local preview) or offline: fall back below */ }
+    form.classList.remove("is-sending");
+
+    // 2) fallback: open the visitor's email app with the message ready to send
+    const lines = $$("input, select, textarea", form).filter(el => el.name && el.closest(".field") && !el.closest(".form__trap"))
+      .map(el => `${el.closest(".field").querySelector("label").textContent.replace(/\(optional\)/, "").trim()}: ${el.value || "-"}`);
     const subject = (form.dataset.mail || "Message") + (form.elements.program ? ": " + form.elements.program.value : "");
     location.href = `mailto:${TAK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    note.textContent = "Your email app should open with your message ready to send.";
+    show("We couldn't send it from the site, so your email app should open with the message ready. Press send there.", "is-err");
   });
 });
 

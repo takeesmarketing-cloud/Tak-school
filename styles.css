@@ -1024,3 +1024,8 @@ ul,ol{list-style:none}
   .buddy__img{transition:none}
 }
 .buddy.is-still,.buddy.is-still .buddy__say{opacity:1;transform:none;animation:none}
+
+.form__trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form.is-sending .btn{opacity:.6;pointer-events:none}
+.form__note.is-ok{color:var(--lime)}
+.form__note.is-err{color:#ff8a7a}

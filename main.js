@@ -338,6 +338,14 @@ $$("form[data-mail]").forEach(form => {
         form.classList.remove("is-sending");
         return;
       }
+      if (out && out.message) {   // FormSubmit answered but didn't deliver (e.g. the form still needs its one-time activation)
+        console.warn("FormSubmit:", out.message);
+        show(/activat/i.test(out.message)
+          ? "Almost ready: the Tak School inbox needs a one-time activation before applications arrive. Please try again soon or message us on WhatsApp."
+          : out.message, "is-err");
+        form.classList.remove("is-sending");
+        return;
+      }
     } catch (_) { /* offline or blocked: fall back below */ }
     form.classList.remove("is-sending");
 

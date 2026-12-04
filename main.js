@@ -314,23 +314,31 @@ $$("form[data-mail]").forEach(form => {
     if (!ok) { $(".field.err input, .field.err select, .field.err textarea", form).focus(); return; }
     const show = (msg, cls) => { note.textContent = msg; note.classList.remove("is-ok", "is-err"); if (cls) note.classList.add(cls); };
 
-    // 1) send straight to Gmail through send.php on the host
+    // 1) send straight to Gmail through FormSubmit (no server code or mailbox needed)
+    if (form.elements.website && form.elements.website.value) { form.reset(); show("Thanks, we got your application.", "is-ok"); return; }   // spam bot
     form.classList.add("is-sending");
     show("Sending your application…");
     try {
-      const data = new FormData(form);
-      data.set("subject", form.dataset.mail || "Message");
-      const res = await fetch("/send.php", { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const v = n => (form.elements[n] && form.elements[n].value.trim()) || "";
+      const program = v("program");
+      const payload = {
+        "Name": v("name"), "email": v("email"), "Phone": v("phone") || "-", "Program": program || "Not chosen",
+        "College and course": v("study") || "-", "Portfolio or LinkedIn": v("link") || "-", "Why do you want to join?": v("message"),
+        _subject: `${form.dataset.mail || "Message"}${program ? ": " + program : ""} - ${v("name")}`,
+        _template: "table", _captcha: "false", _honey: ""
+      };
+      const res = await fetch(`https://formsubmit.co/ajax/${TAK_EMAIL}`, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload)
+      });
       const out = await res.json().catch(() => null);
-      if (out && out.ok) {
+      if (res.ok && out && String(out.success) === "true") {
+        const who = v("name");
         form.reset();
-        if (form.elements.started) form.elements.started.value = Date.now();
-        show(out.message || "Thanks, we got your application.", "is-ok");
+        show(`Thanks${who ? ", " + who : ""}. We got your application and will reply by email.`, "is-ok");
         form.classList.remove("is-sending");
         return;
       }
-      if (out && res.status !== 500) { show(out.message, "is-err"); form.classList.remove("is-sending"); return; }   // e.g. please wait, check your email
-    } catch (_) { /* no PHP here (local preview) or offline: fall back below */ }
+    } catch (_) { /* offline or blocked: fall back below */ }
     form.classList.remove("is-sending");
 
     // 2) fallback: open the visitor's email app with the message ready to send

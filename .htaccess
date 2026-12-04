@@ -21,7 +21,7 @@ RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
 
 # keep the build and design files out of public view
-<FilesMatch "\.(py|md)$">
+<FilesMatch "(\.(py|md|env|log)|^\.env.*)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/(src|design-pdf|figma-plugin|\.git)(/|$)

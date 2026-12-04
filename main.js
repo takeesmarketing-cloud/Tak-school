@@ -1,6 +1,5 @@
 /* TAK School — interactions (no libraries) */
-// EDIT: the address application and contact emails go to (currently the Takees inbox listed on takees.in)
-const TAK_EMAIL = "takeesmarketing@gmail.com";
+// Applications are emailed to Gmail by send.php on the server (address set in its private config, not here)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -314,47 +313,25 @@ $$("form[data-mail]").forEach(form => {
     if (!ok) { $(".field.err input, .field.err select, .field.err textarea", form).focus(); return; }
     const show = (msg, cls) => { note.textContent = msg; note.classList.remove("is-ok", "is-err"); if (cls) note.classList.add(cls); };
 
-    // 1) send straight to Gmail through FormSubmit (no server code or mailbox needed)
-    if (form.elements.website && form.elements.website.value) { form.reset(); show("Thanks, we got your application.", "is-ok"); return; }   // spam bot
+    // send to Gmail: send.php on the server logs in to smtp.gmail.com and delivers it (no outside service, no email app)
     form.classList.add("is-sending");
     show("Sending your application…");
     try {
-      const v = n => (form.elements[n] && form.elements[n].value.trim()) || "";
-      const program = v("program");
-      const payload = {
-        "Name": v("name"), "email": v("email"), "Phone": v("phone") || "-", "Program": program || "Not chosen",
-        "College and course": v("study") || "-", "Portfolio or LinkedIn": v("link") || "-", "Why do you want to join?": v("message"),
-        _subject: `${form.dataset.mail || "Message"}${program ? ": " + program : ""} - ${v("name")}`,
-        _template: "table", _captcha: "false", _honey: ""
-      };
-      const res = await fetch(`https://formsubmit.co/ajax/${TAK_EMAIL}`, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload)
-      });
+      const data = new FormData(form);
+      data.set("subject", form.dataset.mail || "Internship application");
+      const res = await fetch("/send.php", { method: "POST", body: data, headers: { Accept: "application/json" } });
       const out = await res.json().catch(() => null);
-      if (res.ok && out && String(out.success) === "true") {
-        const who = v("name");
+      if (res.ok && out && out.ok) {
         form.reset();
-        show(`Thanks${who ? ", " + who : ""}. We got your application and will reply by email.`, "is-ok");
-        form.classList.remove("is-sending");
-        return;
+        if (form.elements.started) form.elements.started.value = Date.now();
+        show(out.message || "Thanks, we got your application.", "is-ok");
+      } else {
+        show((out && out.message) || "We could not send that just now. Please try again in a minute or message us on WhatsApp.", "is-err");
       }
-      if (out && out.message) {   // FormSubmit answered but didn't deliver (e.g. the form still needs its one-time activation)
-        console.warn("FormSubmit:", out.message);
-        show(/activat/i.test(out.message)
-          ? "Almost ready: the Tak School inbox needs a one-time activation before applications arrive. Please try again soon or message us on WhatsApp."
-          : out.message, "is-err");
-        form.classList.remove("is-sending");
-        return;
-      }
-    } catch (_) { /* offline or blocked: fall back below */ }
+    } catch (_) {
+      show("We could not reach the server. Check your connection and try again, or message us on WhatsApp.", "is-err");
+    }
     form.classList.remove("is-sending");
-
-    // 2) fallback: open the visitor's email app with the message ready to send
-    const lines = $$("input, select, textarea", form).filter(el => el.name && el.closest(".field") && !el.closest(".form__trap"))
-      .map(el => `${el.closest(".field").querySelector("label").textContent.replace(/\(optional\)/, "").trim()}: ${el.value || "-"}`);
-    const subject = (form.dataset.mail || "Message") + (form.elements.program ? ": " + form.elements.program.value : "");
-    location.href = `mailto:${TAK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    show("We couldn't send it from the site, so your email app should open with the message ready. Press send there.", "is-err");
   });
 });
 

@@ -7,3 +7,8 @@
 Thumbs.db
 desktop.ini
 __pycache__/
+
+# Gmail login for send.php: never commit
+*.env
+.env*
+tak-mail.*

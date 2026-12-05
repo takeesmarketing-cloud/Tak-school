@@ -259,7 +259,7 @@ async function build() {
   faq.strokes = solid('#1F1F1F'); faq.strokeTopWeight = 1; faq.strokeBottomWeight = 0; faq.strokeLeftWeight = 0; faq.strokeRightWeight = 0;
   const fl = kickerHead(faq, 'FAQ', 'Common Questions'); fl.counterAxisSizingMode = 'FIXED'; fl.resize(440, fl.height);
   const fq = AL('VERTICAL', { name: 'Questions' }); add(faq, fq, 'w');
-  [['What is Tak School?', 'Tak School is a live agency internship program by Takees Marketing.', true], ['Which internships do you offer?', 'We offer two categories: Marketing and Creative.'], ['Is this a normal course?', 'No. You work on real client projects with guidance from our team.'], ['How do I apply?', 'Click Apply Now or call us on +91 88483 30091.']].forEach(([q, a, open]) => {
+  [['What is Tak School?', 'Tak School is a live agency internship program by Takees Marketing.', true], ['Which internships do you offer?', 'We offer two categories: Marketing and Creative.'], ['Is this a normal course?', 'No. You work on real client projects with guidance from our team.'], ['How do I apply?', 'Click Apply Now or call us on +91 82814 60091.']].forEach(([q, a, open]) => {
     const it = AL('VERTICAL', { name: 'Q / ' + q, paddingTop: 22, paddingBottom: open ? 24 : 22, itemSpacing: 14 });
     it.strokes = solid('#222222'); it.strokeTopWeight = 0; it.strokeLeftWeight = 0; it.strokeRightWeight = 0; it.strokeBottomWeight = 1;
     add(fq, it, 'w');
@@ -281,7 +281,7 @@ async function build() {
   cc.appendChild(T('Admission is open. Pick your internship and join a working agency.', 18, { align: 'CENTER', op: 0.9 }));
   const cb = AL('VERTICAL', { name: 'Actions', itemSpacing: 12, counterAxisAlignItems: 'CENTER', paddingTop: 14 });
   cb.appendChild(btn('Apply Now  →', true));
-  const call = T('Call or WhatsApp: +91 88483 30091', 14, { align: 'CENTER' }); call.textDecoration = 'UNDERLINE'; cb.appendChild(call);
+  const call = T('Call or WhatsApp: +91 82814 60091', 14, { align: 'CENTER' }); call.textDecoration = 'UNDERLINE'; cb.appendChild(call);
   cc.appendChild(cb);
   cta.appendChild(cc); cc.x = (1440 - cc.width) / 2; cc.y = 170;
 
@@ -306,7 +306,7 @@ async function build() {
   field.appendChild(go); go.primaryAxisSizingMode = 'FIXED'; go.counterAxisSizingMode = 'FIXED'; go.resize(38, 38); go.appendChild(T('→', 16, { lh: 1 }));
   const base = AL('HORIZONTAL', { name: 'Base', paddingTop: 24, paddingBottom: 34, itemSpacing: 32 }); add(fwrap, base, 'w');
   const vs = AL('VERTICAL', { name: 'V2 logo slot (waiting for file)' }); add(base, vs, 'w');
-  for (const t of ['takeesmarketing@gmail.com\n+91 88483 30091', 'Takees Park, Airport Road, Kannur', '© 2026 TAK School.\nA Takees initiative.']) { const b = AL('VERTICAL', { name: 'Base text' }); add(base, b, 'w'); b.appendChild(T(t, 12.5, { color: '#8A8A8A', lh: 1.9 })); }
+  for (const t of ['takeesmarketing@gmail.com\n+91 82814 60091', 'Takees Park, Airport Road, Kannur', '© 2026 TAK School.\nA Takees initiative.']) { const b = AL('VERTICAL', { name: 'Base text' }); add(base, b, 'w'); b.appendChild(T(t, 12.5, { color: '#8A8A8A', lh: 1.9 })); }
   const bsp = AL('VERTICAL', { name: 'Spacer' }); add(base, bsp, 'w');
 
   // WhatsApp floating button (collapsed), bottom-right of the first screen

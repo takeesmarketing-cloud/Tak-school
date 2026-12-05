@@ -1058,3 +1058,8 @@ ul,ol{list-style:none}
 
 /* ---- nav: the page you're on is a little brighter, in lime ---- */
 .nav__links a[aria-current=page]{color:var(--lime)}
+
+/* ---- Projects "coming soon" cards: class photo, blurred as a teaser; clears a little on hover ---- */
+.pcard--soon .pcard__pic img{filter:blur(12px) saturate(1.1) brightness(.85);transform:scale(1.12);transition:filter .8s var(--ease),transform .8s var(--ease)}
+.pcard--soon:hover .pcard__pic img{filter:blur(7px) saturate(1.1) brightness(.9);transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){.pcard--soon .pcard__pic img{transition:none}}
